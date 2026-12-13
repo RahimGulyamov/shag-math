@@ -23,7 +23,11 @@ export function GradeResult({
               ? "ПОДГОТОВЛЕННЫЙ ПРИМЕР · НЕ AI-ПРОГОН"
               : "ПРЕДВАРИТЕЛЬНАЯ AI-ОЦЕНКА"}
           </span>
-          <h2>{grade.verdict}</h2>
+          <h2>
+            {grade.verdict.trim().toLowerCase() === "correct"
+              ? "Решение верное"
+              : grade.verdict}
+          </h2>
         </div>
         <div className="score">
           {grade.score ?? <CircleHelp size={28} />}
