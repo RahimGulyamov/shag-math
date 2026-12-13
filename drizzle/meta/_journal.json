@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795540397206,
+      "tag": "0000_nifty_chronomancer",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797175650478,
+      "tag": "0001_bored_hobgoblin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797178825300,
+      "tag": "0002_defense_session",
+      "breakpoints": true
+    }
+  ]
+}

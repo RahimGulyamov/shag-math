@@ -1,0 +1,7 @@
+schema: spec-driven
+context: |
+  Шаг, personal course project by Rahim Gulyamov.
+  Russian-language mathematical practice for ML/DS interviews.
+  React, TypeScript, Vinext, Cloudflare D1, real MCP SDK, configurable LLM.
+  Canonical requirements: openspec/specs/math-practice/spec.md.
+

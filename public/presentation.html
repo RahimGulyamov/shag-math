@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Шаг · презентация проекта</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@500;650;750;800&display=swap");
+      :root {
+        --ink: #272d28;
+        --accent: #d96943;
+        --paper: #f8f7f2;
+        --line: #e3e5d8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.7 "Golos Text",
+          sans-serif;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 5vw;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+        color: #8a957d;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand {
+        font:
+          800 30px Manrope,
+          sans-serif;
+        color: var(--ink);
+        letter-spacing: -2px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 6vh 5vw 100px;
+        min-height: 75vh;
+      }
+      section {
+        display: none;
+      }
+      section.active {
+        display: block;
+        animation: enter 0.2s ease;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Manrope, sans-serif;
+        line-height: 1.16;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(40px, 5.5vw, 77px);
+        max-width: 950px;
+      }
+      h2 {
+        font-size: clamp(30px, 4.4vw, 58px);
+        margin-bottom: 30px;
+      }
+      h3 {
+        font-size: 23px;
+        line-height: 1.4;
+      }
+      .accent {
+        color: var(--accent);
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #94a184;
+        margin-bottom: 26px;
+      }
+      .lead {
+        font-size: clamp(18px, 2vw, 24px);
+        line-height: 1.7;
+        color: #8b987c;
+        max-width: 810px;
+        margin: 30px 0;
+      }
+      .meta {
+        font-size: 13px;
+        color: #9aa78b;
+        margin-top: 45px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 28px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 25px;
+      }
+      .card .number {
+        font:
+          750 40px Manrope,
+          sans-serif;
+        color: var(--accent);
+        margin-bottom: 18px;
+      }
+      .card p {
+        font-size: 14px;
+        color: #93a083;
+        line-height: 1.9;
+      }
+      .card strong {
+        color: var(--ink);
+      }
+      .flow {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 35px 0;
+      }
+      .flow span {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 16px 20px;
+        border-radius: 7px;
+        font-size: 15px;
+      }
+      .flow i {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .note {
+        font-size: 14px;
+        line-height: 1.9;
+        padding: 19px 24px;
+        border: 1px solid #e6dfcd;
+        border-radius: 8px;
+        background: #f2eee3;
+        color: #958465;
+        margin: 30px 0;
+      }
+      .list {
+        font-size: 18px;
+        line-height: 2;
+        color: #89967b;
+        padding-left: 23px;
+      }
+      .list li {
+        margin: 9px 0;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .tags span {
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        border-radius: 5px;
+        font-size: 12px;
+        color: #8b987b;
+      }
+      .button {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 12px 20px;
+        font:
+          13px "Golos Text",
+          sans-serif;
+        cursor: pointer;
+      }
+      .button.secondary {
+        background: white;
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 18px 5vw;
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: #99a58b;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .controls button {
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 9px 15px;
+        border-radius: 5px;
+        font-size: 16px;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .controls button:disabled {
+        opacity: 0.35;
+      }
+      .dots {
+        display: flex;
+        gap: 7px;
+      }
+      .dots button {
+        width: 7px;
+        height: 7px;
+        border: 0;
+        border-radius: 50%;
+        background: #d5dbc9;
+        padding: 0;
+        cursor: pointer;
+      }
+      .dots button.active {
+        background: var(--accent);
+      }
+      .footer-left {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      #count {
+        min-width: 45px;
+        text-align: center;
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(7px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 700px) {
+        header {
+          padding: 15px 6vw;
+        }
+        header > span {
+          display: none;
+        }
+        main {
+          padding: 5vh 6vw 110px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .card {
+          padding: 21px;
+        }
+        .card .number {
+          font-size: 30px;
+          margin-bottom: 10px;
+        }
+        .lead {
+          font-size: 18px;
+        }
+        .list {
+          font-size: 15px;
+        }
+        .footer-left > span {
+          display: none;
+        }
+        .flow span {
+          font-size: 12px;
+          padding: 10px 14px;
+        }
+        .note {
+          padding: 16px;
+          font-size: 12px;
+        }
+        .controls button {
+          padding: 7px 12px;
+        }
+      }
+      @media print {
+        header,
+        footer {
+          display: none;
+        }
+        main {
+          padding: 0;
+        }
+        section {
+          display: block !important;
+          page-break-after: always;
+          min-height: 95vh;
+          padding: 30px;
+        }
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .button {
+          display: none;
+        }
+        .card {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">шаг<span>.</span></a
+      ><span>ЛИЧНЫЙ ПРОЕКТ · AI-АССИСТИРОВАННАЯ РАЗРАБОТКА</span
+      ><a href="/">Открыть тренажёр ↗</a>
+    </header>
+    <main>
+      <section class="active">
+        <p class="eyebrow">МАТЕМАТИКА ДЛЯ ML И DATA SCIENCE</p>
+        <h1>Думай глубже.<br />Решай <span class="accent">по шагам.</span></h1>
+        <p class="lead">
+          Тренажёр, который помогает проверить математическое рассуждение и
+          понять, как улучшить решение.
+        </p>
+        <div class="tags">
+          <span>24 авторские задачи</span><span>Текст и фотографии</span
+          ><span>LLM + MCP</span><span>Оценка по критериям</span>
+        </div>
+        <p class="meta">Рахим Гулямов · учебный проект · декабрь 2026</p>
+      </section>
+      <section>
+        <p class="eyebrow">01 / ПОЛЬЗОВАТЕЛЬ И ПРОБЛЕМА</p>
+        <h2>
+          Верный ответ не объясняет,<br /><span class="accent"
+            >что ты понял.</span
+          >
+        </h2>
+        <p class="lead">
+          Кандидат готовится к ML/DS-собеседованию: решает задачу, но не уверен
+          в обосновании и не знает, где именно ошибся.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Разрозненная практика</h3>
+            <p>
+              Материалы приходится собирать самостоятельно. Нет единого маршрута
+              и истории ошибок.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Непрозрачная проверка</h3>
+            <p>
+              Совпадение с ответом не подтверждает корректность рассуждений.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Нужна обратная связь</h3>
+            <p>
+              Понятная оценка по критериям и конкретный следующий шаг в
+              подготовке.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="eyebrow">02 / ГРАНИЦЫ MVP</p>
+        <h2>
+          Одна аудитория.<br /><span class="accent">Законченный сценарий.</span>
+        </h2>
+        <div class="grid">
+          <div class="card">
+            <div class="number">24</div>
+            <h3>Задачи</h3>
+            <p>
+              Вероятность, статистика, линейная алгебра. Поиск, сложность и три
+              маршрута.
+            </p>
+          </div>
+          <div class="card">
+            <div class="number">01</div>
+            <h3>Основной сценарий</h3>
+            <p>
+              Задача → решение → AI-проверка → балл с объяснением → повторная
+              попытка.
+            </p>
+          </div>
+          <div class="card">
+            <div class="number">∞</div>
+            <h3>Способов рассуждать</h3>
+            <p>
+              Корректный альтернативный метод должен получать полный балл.
+              Эталон — ориентир.
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          Оплата, видео, преподавательские контесты и прокторинг оставлены за
+          границами первой версии.
+        </p>
+      </section>
+      <section>
+        <p class="eyebrow">03 / АРХИТЕКТУРА</p>
+        <h2>
+          AI работает с инструментами.<br /><span class="accent"
+            >Сервер проверяет результат.</span
+          >
+        </h2>
+        <div class="flow">
+          <span>Web</span><i>→</i><span>AI-проверка</span><i>↔</i
+          ><span>MCP SDK client</span><i>↔</i><span>MCP server</span>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Контекст задачи</h3>
+            <p>
+              Эталон и критерии доступны внутреннему клиенту только для текущей
+              задачи.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Математический инструмент</h3>
+            <p>
+              Проверка основной числовой величины. Совпадение числа не проверяет
+              доказательство.
+            </p>
+          </div>
+          <div class="card">
+            <h3>История в D1</h3>
+            <p>
+              Владелец берётся из подтверждённой identity. Пользователь видит и
+              удаляет свои попытки.
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          Официальный SDK выполняет initialize, tools/list, tools/call через
+          Streamable HTTP. Внешний /mcp раскрывает публичные read-only
+          инструменты.
+        </p>
+      </section>
+      <section>
+        <p class="eyebrow">04 / КАК НАЧИСЛЯЮТСЯ БАЛЛЫ</p>
+        <h2>Оцениваем <span class="accent">каждый шаг.</span></h2>
+        <div class="grid">
+          <div class="card">
+            <div class="number">3</div>
+            <h3>Математическая модель</h3>
+            <p>Верно ли выбран подход? Учтены ли условия задачи?</p>
+          </div>
+          <div class="card">
+            <div class="number">5</div>
+            <h3>Рассуждение</h3>
+            <p>Обоснованы ли переходы? Корректны ли вычисления и выводы?</p>
+          </div>
+          <div class="card">
+            <div class="number">2</div>
+            <h3>Ответ</h3>
+            <p>Получен ли правильный результат и дана ли интерпретация?</p>
+          </div>
+        </div>
+        <p class="note">
+          Сумму считает сервер. Положительные баллы должны ссылаться на цитату
+          из работы. При невозможности надёжной проверки — needs_review без
+          балла. Фото сначала распознаётся и подтверждается пользователем.
+        </p>
+        <a class="button" href="/practice/p01"
+          >Открыть демонстрационную задачу ↗</a
+        >
+      </section>
+      <section>
+        <p class="eyebrow">05 / ПРОВЕРКА КАЧЕСТВА</p>
+        <h2>
+          Тесты кода и качество модели —<br /><span class="accent"
+            >два отдельных измерения.</span
+          >
+        </h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Автоматические проверки</h3>
+            <p>
+              MCP-протокол, изоляция контекста, SQLite-владение, лимиты баллов,
+              ошибки ответов модели, LaTeX.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Оценочный набор</h3>
+            <p>
+              GigaChat-2-Max попал в ожидаемый диапазон на 11 из 11 текстов после исправлений. На первом прогоне — на 7 из 11.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Следующий этап</h3>
+            <p>
+              Сопоставить оценки с независимыми проверяющими на новых задачах и снимках.
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          На задаче Байеса два разных верных решения получили 10/10, арифметическая ошибка — 7/10, один ответ — 2/10. Диапазоны определил автор проекта.
+        </p>
+      </section>
+      <section>
+        <p class="eyebrow">06 / ПРОДУКТОВАЯ ГИПОТЕЗА</p>
+        <h2>Платить за <span class="accent">результат подготовки.</span></h2>
+        <ul class="list">
+          <li>Первая аудитория: кандидаты на ML/DS-позиции.</li>
+          <li>
+            Проверить пакет подготовки на 1–2 месяца и подписку с лимитом
+            проверок.
+          </li>
+          <li>
+            Платная ценность: маршруты, подробная обратная связь, тренировочные
+            интервью, пересмотр человеком.
+          </li>
+          <li>
+            Пилот с 10–15 пользователями: полезность, возвраты, себестоимость и
+            готовность платить.
+          </li>
+        </ul>
+        <p class="note">
+          Это гипотезы, а не подтверждённые показатели бизнеса. Цена
+          определяется после пилота и замера расходов на модель.
+        </p>
+      </section>
+      <section>
+        <p class="eyebrow">07 / СЛЕДУЮЩИЕ ШАГИ</p>
+        <h2>
+          Основа готова.<br /><span class="accent"
+            >Проверяем на реальных работах.</span
+          >
+        </h2>
+        <ul class="list">
+          <li>Показать живую проверку в сеансе защиты с Mac.</li>
+          <li>Проверить распознавание многострочных решений с разным почерком.</li>
+          <li>Провести независимую математическую редактуру и оценивание.</li>
+          <li>Собрать обратную связь участников защиты.</li>
+          <li>
+            После пилота расширить библиотеку и добавить преподавательские
+            группы.
+          </li>
+        </ul>
+        <a class="button" href="/">Открыть тренажёр ↗</a>
+        <button class="button secondary" onclick="print()">Печать / PDF</button>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-left">
+        <span>РАЗБИРАЕМСЯ. РЕШАЕМ. РАСТЁМ.</span>
+        <div class="dots" id="dots" aria-label="Выбор слайда"></div>
+      </div>
+      <div class="controls">
+        <button id="previous" aria-label="Предыдущий слайд">←</button
+        ><span id="count" aria-live="polite"></span
+        ><button id="next" aria-label="Следующий слайд">→</button>
+      </div>
+    </footer>
+    <script>
+      const slides = [...document.querySelectorAll("main>section")];
+      let index = 0;
+      const dots = document.getElementById("dots");
+      slides.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.setAttribute("aria-label", `Слайд ${i + 1}`);
+        b.onclick = () => show(i);
+        dots.append(b);
+      });
+      function show(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, j) => s.classList.toggle("active", j === index));
+        [...dots.children].forEach((s, j) =>
+          s.classList.toggle("active", j === index),
+        );
+        document.getElementById("count").textContent =
+          `${index + 1} / ${slides.length}`;
+        document.getElementById("previous").disabled = index === 0;
+        document.getElementById("next").disabled = index === slides.length - 1;
+        history.replaceState(null, "", `#${index + 1}`);
+        window.scrollTo({ top: 0 });
+      }
+      document.getElementById("previous").onclick = () => show(index - 1);
+      document.getElementById("next").onclick = () => show(index + 1);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          show(index + 1);
+        }
+        if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          show(index - 1);
+        }
+      });
+      show((Number(location.hash.slice(1)) || 1) - 1);
+    </script>
+  </body>
+</html>
